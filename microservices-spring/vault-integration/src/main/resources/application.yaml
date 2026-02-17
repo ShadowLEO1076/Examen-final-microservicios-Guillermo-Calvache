@@ -1,0 +1,17 @@
+spring:
+  application:
+    name: vault-integration 
+  
+  config:
+    import:
+      - optional:configserver:http://localhost:8888 #config server
+      - optional:vault:// 
+      
+  # Credenciales para conectarse a Vault
+  cloud:
+    vault:
+      uri: http://127.0.0.1:8200
+      token: hvs.onbSWbVtgc4LZLn9m9MKh3sL 
+      kv:
+        enabled: true
+        backend: secret
